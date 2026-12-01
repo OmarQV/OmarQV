@@ -22,7 +22,24 @@ def monogram(x: float, y: float, step: float) -> str:
                 cx = (letter * 6 + column) * step
                 cy = row * step
                 tone = "mint" if (column + row) % 5 == 0 else "violet"
+                seed = (letter * 71 + row * 37 + column * 113) % 197
+                dx = (seed % 17 - 8) * step * 0.37
+                dy = (seed % 13 + 4) * step * 0.31
+                delay = (seed % 11) * 0.045
                 dots.append(
-                    f'<circle class="grain {tone}" cx="{cx:g}" cy="{cy:g}" r="{step * 0.37:g}"/>'
+                    f'<circle class="grain {tone}" cx="{cx:g}" cy="{cy:g}" r="{step * 0.37:g}" '
+                    f'style="--dx:{dx:.2f}px;--dy:{dy:.2f}px;--delay:{delay:.3f}s"/>'
                 )
     return f'<g class="monogram" transform="translate({x:g} {y:g})" aria-hidden="true">{"".join(dots)}</g>'
+
+
+MOTION = """
+  .grain { animation: scatter 12s var(--delay) infinite; }
+  @keyframes scatter {
+    0%, 57%, 95%, 100% { transform: none; opacity: 1; }
+    73%, 77% { transform: translate(var(--dx), var(--dy)); opacity: .14; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .grain, .portrait-light { animation: none; }
+  }
+"""
