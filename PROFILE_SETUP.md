@@ -21,15 +21,22 @@ detail beneath the recognition table, so it does not dominate the profile.
 ## Dynamic assets
 
 - `profile.json` supplies the credential text and fallback GitHub numbers.
-  `scripts/render_profile.py` creates desktop and mobile credential SVGs and the
-  divider. `update-profile.yml` runs daily and on changes to the config or
-  renderer. The field `current_focus` replaces the old featured-project field.
+  `scripts/render_profile.py` produces four credential SVGs for desktop and mobile
+  in both themes, plus the divider. `update-profile.yml` runs daily and when the
+  config, Python renderer, or portrait changes.
+- `assets/portrait-dots.webp` comes from Omar's Dots fino portrait project.
+  Its original 240 × 300 color grid was sampled at 88 × 110 and rendered with
+  the same Python dot engine at 440 × 550. The renderer embeds the WebP into
+  each SVG for display in the README.
+- `scripts/credential.py` defines the layouts and colors.
+  `scripts/credential_art.py` controls the light sweep and OQV particle loop.
+  Both effects stop under `prefers-reduced-motion`.
 - `profile-3d.yml` generates the contribution graphic for dark/light themes.
 - Both workflows use the built-in `GITHUB_TOKEN`; no personal token is needed.
 
-Run locally: `python scripts/render_profile.py --offline`. This is useful for
-layout checks, but the offline mode uses the initials and fallback numbers;
-do not commit those preview assets in place of the live ones.
+Run `python scripts/render_profile.py --offline --output-dir ../oqv-preview`
+to check layouts with fallback metrics in a separate folder. Run
+`python scripts/render_profile.py` to refresh the published files.
 
 ## GitHub account settings
 
