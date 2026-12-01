@@ -74,10 +74,10 @@ def main() -> None:
     assets = args.output_dir
     assets.mkdir(parents=True, exist_ok=True)
     for theme in ("dark", "light"):
-        (assets / f"credential-motion-desktop-{theme}.svg").write_text(
+        (assets / f"credential-sweep-desktop-{theme}.svg").write_text(
             render_desktop(theme, data, CONFIG, USER, today), encoding="utf-8"
         )
-        (assets / f"credential-motion-mobile-{theme}.svg").write_text(
+        (assets / f"credential-sweep-mobile-{theme}.svg").write_text(
             render_mobile(theme, data, CONFIG, USER, today), encoding="utf-8"
         )
     (assets / "divider.svg").write_text(render_divider(), encoding="utf-8")

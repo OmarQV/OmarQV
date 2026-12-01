@@ -61,24 +61,14 @@ MOTION = """
     77% { transform: translate(var(--sand-x), var(--sand-y)); opacity: .54; }
     87% { transform: translate(calc(var(--sand-x) * .29), calc(var(--sand-y) * -.37)); opacity: .79; }
   }
-  .portrait-still { animation: hold-portrait 16s infinite; }
-  .portrait-mosaic { opacity: 0; animation: reveal-mosaic 16s infinite; }
-  .portrait-tile { animation: shift-tile 16s var(--tile-delay) infinite; }
-  @keyframes hold-portrait {
-    0%, 29%, 59%, 100% { opacity: 1; }
-    32%, 56% { opacity: 0; }
-  }
-  @keyframes reveal-mosaic {
-    0%, 29%, 59%, 100% { opacity: 0; }
-    32%, 56% { opacity: 1; }
-  }
-  @keyframes shift-tile {
-    0%, 32%, 57%, 100% { transform: none; opacity: 1; }
-    42%, 46% { transform: translate(var(--tile-x), var(--tile-y)); opacity: var(--tile-opacity); }
-    51% { transform: translate(calc(var(--tile-x) * -.14), 0); opacity: .94; }
+  .portrait-scan { opacity: 0; animation: portrait-sweep 16s linear infinite; }
+  @keyframes portrait-sweep {
+    0%, 16% { transform: translateX(0); opacity: 0; }
+    20%, 34% { opacity: 1; }
+    38%, 100% { transform: translateX(var(--scan-travel)); opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .sand-stream, .portrait-still, .portrait-mosaic, .portrait-tile { animation: none; }
+    .sand-stream, .portrait-scan { animation: none; }
   }
 """
 
@@ -90,40 +80,47 @@ def portrait_data() -> str:
 
 
 def portrait(x: int, y: int, width: int) -> str:
-    """Animate a clipped mosaic while the original portrait stays the still frame."""
+    """Sweep a narrow band of light and local displacement over the original."""
     height = width * 1.25
-    columns, rows = 8, 10
-    cell = width / columns
-    rng = Random(82)
-    clips = []
-    tiles = []
-    for row in range(rows):
-        for column in range(columns):
-            index = row * columns + column
-            tile_x = x + column * cell
-            tile_y = y + row * cell
-            dx = rng.uniform(-1.48, 1.48) * cell
-            dy = rng.uniform(-1.05, 1.05) * cell
-            opacity = rng.uniform(.5, .92)
-            delay = (row + rng.random() * 2) * .043
-            clips.append(
-                f'<clipPath id="portrait-tile-{index}"><rect x="{tile_x:g}" y="{tile_y:g}" '
-                f'width="{cell + .25:g}" height="{cell + .25:g}"/></clipPath>'
-            )
-            tiles.append(
-                f'<g class="portrait-tile" style="--tile-x:{dx:.2f}px;--tile-y:{dy:.2f}px;'
-                f'--tile-opacity:{opacity:.2f};--tile-delay:-{delay:.3f}s">'
-                f'<use href="#portrait-source" clip-path="url(#portrait-tile-{index})"/></g>'
-            )
+    band = width * .25
+    tilt = .13
+    travel = width + band + height * tilt + 4
+    band_rect = (
+        f'<rect width="{band:g}" height="{height:g}" '
+        f'transform="matrix(1 0 {-tilt:g} 1 {x-band-2:g} {y})"'
+    )
+    scan = f'class="portrait-scan" style="--scan-travel:{travel:g}px"'
 
     return f"""<defs>
   <clipPath id="portrait-window"><rect x="{x}" y="{y}" width="{width}" height="{height:g}" rx="12"/></clipPath>
   <image id="portrait-source" href="{portrait_data()}" x="{x}" y="{y}" width="{width}" height="{height:g}"/>
-  {"".join(clips)}
+  <filter id="portrait-grain-offset" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".41 .49" numOctaves="2" seed="67" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" scale="{width * .017:g}" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <linearGradient id="portrait-offset-fade">
+    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+    <stop offset=".18" stop-color="#fff" stop-opacity=".72"/>
+    <stop offset=".47" stop-color="#fff" stop-opacity=".92"/>
+    <stop offset=".66" stop-color="#fff" stop-opacity=".28"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="portrait-scan-light">
+    <stop offset="0" stop-color="#f5d8ff" stop-opacity="0"/>
+    <stop offset=".43" stop-color="#ead6ff" stop-opacity=".12"/>
+    <stop offset=".50" stop-color="#fff6e8" stop-opacity=".52"/>
+    <stop offset=".57" stop-color="#ffe6cb" stop-opacity=".13"/>
+    <stop offset="1" stop-color="#ffe6cb" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="portrait-offset-band" maskUnits="userSpaceOnUse" x="{x}" y="{y}" width="{width}" height="{height:g}">
+    <g {scan}>{band_rect} fill="url(#portrait-offset-fade)"/></g>
+  </mask>
 </defs>
 <g clip-path="url(#portrait-window)">
-  <rect x="{x}" y="{y}" width="{width}" height="{height:g}" fill="var(--surface)"/>
-  <use class="portrait-still" href="#portrait-source"/>
-  <g class="portrait-mosaic" aria-hidden="true">{"".join(tiles)}</g>
+  <use href="#portrait-source"/>
+  <g mask="url(#portrait-offset-band)" aria-hidden="true">
+    <use href="#portrait-source" filter="url(#portrait-grain-offset)"/>
+  </g>
+  <g {scan} aria-hidden="true">{band_rect} fill="url(#portrait-scan-light)"/></g>
 </g>
 <rect x="{x}" y="{y}" width="{width}" height="{height:g}" rx="12" fill="none" stroke="var(--line)"/>"""

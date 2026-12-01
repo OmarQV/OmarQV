@@ -6,11 +6,11 @@
 <div align="center">
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/credential-motion-mobile-light.svg" />
-  <source media="(max-width: 600px)" srcset="./assets/credential-motion-mobile-dark.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/credential-motion-desktop-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/credential-motion-desktop-light.svg" />
-  <img src="./assets/credential-motion-desktop-dark.svg" width="100%" alt="Omar Quispe Vargas, software engineer in La Paz, Bolivia, working across AI agents, Web3 and information security." />
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/credential-sweep-mobile-light.svg" />
+  <source media="(max-width: 600px)" srcset="./assets/credential-sweep-mobile-dark.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/credential-sweep-desktop-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/credential-sweep-desktop-light.svg" />
+  <img src="./assets/credential-sweep-desktop-dark.svg" width="100%" alt="Omar Quispe Vargas, software engineer in La Paz, Bolivia, working across AI agents, Web3 and information security." />
 </picture>
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=16&duration=2800&pause=1100&color=A371F7&center=true&vCenter=true&width=760&lines=Building+systems+that+can+be+explained+and+verified.;AI+agents+%C3%97+programmable+money+%C3%97+digital+evidence.;Security-first+engineering+from+Bolivia" alt="Building systems that can be explained and verified" />

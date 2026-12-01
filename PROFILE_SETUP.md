@@ -29,8 +29,9 @@ detail beneath the recognition table, so it does not dominate the profile.
   It is rendered at 480 × 600 with a fine dot texture that fades over the face.
   Each SVG embeds the WebP for display in the README.
 - `scripts/credential.py` defines the layouts and colors.
-  `scripts/credential_art.py` alternates a brief portrait mosaic and the fine
-  OQV particle loop. Reduced motion shows the intact portrait and monogram.
+  `scripts/credential_art.py` sweeps a narrow highlight across the portrait
+  with a subtle offset in the dot texture. The same loop animates the fine OQV
+  particles. Reduced motion shows the intact portrait and monogram.
 - `profile-3d.yml` generates the contribution graphic for dark/light themes.
 - Both workflows use the built-in `GITHUB_TOKEN`; no personal token is needed.
 
