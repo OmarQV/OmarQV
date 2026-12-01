@@ -105,3 +105,31 @@ def render_desktop(theme: str, data: dict, config: dict, user: str, today: date)
 <text class="mono label" x="854" y="344" text-anchor="end">{safe(config["credential_id"])} / {today.isoformat()}</text>
 """
     return frame(width, 364, theme, config, body)
+
+
+def render_mobile(theme: str, data: dict, config: dict, user: str, today: date) -> str:
+    rows = dict(config["rows"])
+    role, base, track, method = (safe(rows[key]) for key in ("ROLE", "BASE", "TRACK", "METHOD"))
+    names = config["name"].title().split()
+    first_line = safe(" ".join(names[:-1] or names))
+    last_line = safe(names[-1]) if len(names) > 1 else ""
+    body = f"""
+<text class="mono label" x="22" y="32">DEVELOPER CREDENTIAL</text>
+<text class="mono violet" x="398" y="32" text-anchor="end" font-size="12">@{safe(user)}</text>
+<path d="M22 46H398M22 259H398M22 348H398M22 427H398" fill="none" stroke="var(--line)"/>
+{portrait(22, 62, 144)}
+<text class="mono peach" x="185" y="83" font-size="11">{role}</text>
+<text class="name" x="184" y="123" font-size="31">{first_line}</text>
+<text class="name" x="184" y="156" font-size="31">{last_line}</text>
+<text x="185" y="180" font-size="14">{base}</text>
+{monogram(188, 203, 4.9)}
+<text class="mono violet" x="22" y="283" font-size="12">{safe(config["tagline"])}</text>
+<text x="22" y="308" font-size="14">{track}</text>
+<text class="mono muted" x="22" y="331" font-size="12">{method}</text>
+{stats(data, config, 22, 379, 384)}
+<circle class="mint" cx="26" cy="451" r="3"/>
+<text class="mono muted" x="36" y="455" font-size="11"><tspan class="mint">{safe(config["status"])}</tspan> · {safe(config["current_focus"])}</text>
+<text class="mono label" x="398" y="455" text-anchor="end">{safe(config["credential_id"])}</text>
+<text class="mono label" x="398" y="472" text-anchor="end">{today.isoformat()}</text>
+"""
+    return frame(420, 487, theme, config, body)
