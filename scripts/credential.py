@@ -64,3 +64,44 @@ def frame(width: int, height: int, theme: str, config: dict, body: str) -> str:
 {body}
 </svg>
 """
+
+
+def stats(data: dict, config: dict, left: int, top: int, width: int) -> str:
+    entries = (
+        ("Public repos", data["public_repos"]),
+        ("Followers", data["followers"]),
+        ("Hackathons", config["hackathons"]),
+        ("First places", config["first_places"]),
+    )
+    cells = []
+    for index, (label, value) in enumerate(entries):
+        x = left + index * width / len(entries)
+        cells.append(
+            f'<text class="mono mint" x="{x:g}" y="{top}" font-size="23" font-weight="700">{safe(value)}</text>'
+            f'<text class="mono label" x="{x:g}" y="{top+20}">{label}</text>'
+        )
+    return "".join(cells)
+
+
+def render_desktop(theme: str, data: dict, config: dict, user: str, today: date) -> str:
+    rows = dict(config["rows"])
+    role, base, track, method = (safe(rows[key]) for key in ("ROLE", "BASE", "TRACK", "METHOD"))
+    width = 880
+    body = f"""
+<text class="mono label" x="26" y="34">DEVELOPER CREDENTIAL</text>
+<text class="mono violet" x="854" y="34" text-anchor="end" font-size="13">@{safe(user)}</text>
+<path d="M26 48H854M26 316H854M237 244H854" fill="none" stroke="var(--line)"/>
+{portrait(26, 66, 184)}
+<text class="mono peach" x="237" y="88" font-size="13">{role}</text>
+<text class="name" x="235" y="133" font-size="45">{safe(config["name"].title())}</text>
+<text class="mono violet" x="238" y="162" font-size="13">{safe(config["tagline"])}</text>
+<text x="237" y="193" font-size="16">{base}<tspan class="muted"> · {track}</tspan></text>
+<text class="mono muted" x="238" y="222" font-size="12">{method}</text>
+<rect x="726" y="79" width="128" height="69" rx="10" fill="var(--fill)" stroke="var(--line)"/>
+{monogram(743, 95, 5.8)}
+{stats(data, config, 238, 275, 620)}
+<circle class="mint" cx="31" cy="340" r="3.5"/>
+<text class="mono muted" x="43" y="344" font-size="12"><tspan class="mint">{safe(config["status"])}</tspan> · {safe(config["current_focus"])}</text>
+<text class="mono label" x="854" y="344" text-anchor="end">{safe(config["credential_id"])} / {today.isoformat()}</text>
+"""
+    return frame(width, 364, theme, config, body)
