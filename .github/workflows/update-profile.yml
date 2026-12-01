@@ -8,7 +8,8 @@ on:
     branches: [main]
     paths:
       - "profile.json"
-      - "scripts/render_profile.py"
+      - "scripts/*.py"
+      - "assets/portrait-dots.webp"
       - ".github/workflows/update-profile.yml"
 
 permissions:
@@ -33,7 +34,8 @@ jobs:
       - name: Commit if changed
         run: |
           git add assets/credential-dark.svg assets/credential-light.svg \
-                  assets/credential-mobile.svg assets/divider.svg
+                  assets/credential-mobile.svg assets/credential-mobile-light.svg \
+                  assets/divider.svg
           if ! git diff --cached --quiet; then
             git -c user.name="github-actions[bot]" \
                 -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
