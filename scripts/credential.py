@@ -122,7 +122,7 @@ def render_mobile(theme: str, data: dict, config: dict, user: str, today: date) 
 <text class="name" x="184" y="123" font-size="31">{first_line}</text>
 <text class="name" x="184" y="156" font-size="31">{last_line}</text>
 <text x="185" y="180" font-size="14">{base}</text>
-{monogram(188, 203, 4.9)}
+{monogram(188, 203, 5.5)}
 <text class="mono violet" x="22" y="283" font-size="12">{safe(config["tagline"])}</text>
 <text x="22" y="308" font-size="14">{track}</text>
 <text class="mono muted" x="22" y="331" font-size="12">{method}</text>
