@@ -7,22 +7,23 @@ metrics in profile.json.
 
 Usage:
     python scripts/render_profile.py            # uses GITHUB_TOKEN if present
-    python scripts/render_profile.py --offline  # no network (local preview)
+    python scripts/render_profile.py --offline --output-dir preview
 """
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import json
 import os
 import sys
 import urllib.request
 from pathlib import Path
+
 from credential import render_desktop, render_mobile
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
 USER = os.environ.get("USERNAME_OVERRIDE") or CONFIG["username"]
-OFFLINE = "--offline" in sys.argv
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
 
@@ -35,12 +36,12 @@ def fetch(url: str) -> dict:
         return json.load(resp)
 
 
-def collect() -> dict:
+def collect(offline: bool) -> dict:
     data = {
         "public_repos": CONFIG["fallback"]["public_repos"],
         "followers": CONFIG["fallback"]["followers"],
     }
-    if OFFLINE:
+    if offline:
         return data
     try:
         user = fetch(f"https://api.github.com/users/{USER}")
@@ -63,10 +64,15 @@ def render_divider() -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--offline", action="store_true", help="use fallback GitHub metrics")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "assets", help="destination for rendered SVGs")
+    args = parser.parse_args()
+
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=-4))).date()  # La Paz time
-    data = collect()
-    assets = ROOT / "assets"
-    assets.mkdir(exist_ok=True)
+    data = collect(args.offline)
+    assets = args.output_dir
+    assets.mkdir(parents=True, exist_ok=True)
     for theme in ("dark", "light"):
         mobile_file = "credential-mobile.svg" if theme == "dark" else "credential-mobile-light.svg"
         (assets / f"credential-{theme}.svg").write_text(
