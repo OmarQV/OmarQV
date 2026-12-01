@@ -74,11 +74,10 @@ def main() -> None:
     assets = args.output_dir
     assets.mkdir(parents=True, exist_ok=True)
     for theme in ("dark", "light"):
-        mobile_file = "credential-mobile.svg" if theme == "dark" else "credential-mobile-light.svg"
-        (assets / f"credential-{theme}.svg").write_text(
+        (assets / f"credential-portrait-desktop-{theme}.svg").write_text(
             render_desktop(theme, data, CONFIG, USER, today), encoding="utf-8"
         )
-        (assets / mobile_file).write_text(
+        (assets / f"credential-portrait-mobile-{theme}.svg").write_text(
             render_mobile(theme, data, CONFIG, USER, today), encoding="utf-8"
         )
     (assets / "divider.svg").write_text(render_divider(), encoding="utf-8")
