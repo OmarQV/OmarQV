@@ -49,7 +49,7 @@ def safe(value: object) -> str:
 
 def frame(width: int, height: int, theme: str, config: dict, body: str) -> str:
     palette = ";".join(f"--{name}:{value}" for name, value in PALETTES[theme].items())
-    description = f'{config["tagline"]}. La Paz, Bolivia. Portrait drawn in colored dots.'
+    description = f'{config["tagline"]}. La Paz, Bolivia. Portrait with a fine dotted texture.'
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
 <title id="title">{safe(config["name"].title())} — developer credential</title>
 <desc id="desc">{safe(description)}</desc>

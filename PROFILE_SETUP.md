@@ -25,12 +25,12 @@ detail beneath the recognition table, so it does not dominate the profile.
   in both themes, plus the divider. `update-profile.yml` runs daily and when the
   config, Python renderer, or portrait changes.
 - `assets/portrait-dots.webp` comes from Omar's Dots fino portrait project.
-  Its original 240 × 300 color grid was sampled at 88 × 110 and rendered with
-  the same Python dot engine at 440 × 550. The renderer embeds the WebP into
-  each SVG for display in the README.
+  A 120 × 150 crop of the original color grid frames the head and shoulders.
+  It is rendered at 480 × 600 with a fine dot texture that fades over the face.
+  Each SVG embeds the WebP for display in the README.
 - `scripts/credential.py` defines the layouts and colors.
-  `scripts/credential_art.py` controls the light sweep and OQV particle loop.
-  Both effects stop under `prefers-reduced-motion`.
+  `scripts/credential_art.py` controls the OQV particle loop, which stops under
+  `prefers-reduced-motion`. The portrait is static.
 - `profile-3d.yml` generates the contribution graphic for dark/light themes.
 - Both workflows use the built-in `GITHUB_TOKEN`; no personal token is needed.
 
