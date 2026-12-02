@@ -61,11 +61,11 @@ MOTION = """
     77% { transform: translate(var(--sand-x), var(--sand-y)); opacity: .54; }
     87% { transform: translate(calc(var(--sand-x) * .29), calc(var(--sand-y) * -.37)); opacity: .79; }
   }
-  .portrait-scan { opacity: 0; animation: portrait-sweep 16s linear infinite; }
-  @keyframes portrait-sweep {
-    0%, 16% { transform: translateX(0); opacity: 0; }
-    20%, 34% { opacity: 1; }
-    38%, 100% { transform: translateX(var(--scan-travel)); opacity: 0; }
+  .portrait-scan { opacity: 0; animation: scan-down 16s linear infinite; }
+  @keyframes scan-down {
+    0%, 14% { transform: translateY(0); opacity: 0; }
+    18%, 36% { opacity: 1; }
+    40%, 100% { transform: translateY(var(--scan-travel)); opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     .sand-stream, .portrait-scan { animation: none; }
@@ -80,15 +80,11 @@ def portrait_data() -> str:
 
 
 def portrait(x: int, y: int, width: int) -> str:
-    """Sweep a narrow band of light and local displacement over the original."""
+    """Scan the portrait from top to bottom with a fading trail of shifted dots."""
     height = width * 1.25
-    band = width * .25
-    tilt = .13
-    travel = width + band + height * tilt + 4
-    band_rect = (
-        f'<rect width="{band:g}" height="{height:g}" '
-        f'transform="matrix(1 0 {-tilt:g} 1 {x-band-2:g} {y})"'
-    )
+    band = height * .21
+    travel = height + band + 4
+    band_rect = f'<rect x="{x}" y="{y-band-2:g}" width="{width}" height="{band:g}"'
     scan = f'class="portrait-scan" style="--scan-travel:{travel:g}px"'
 
     return f"""<defs>
@@ -98,19 +94,19 @@ def portrait(x: int, y: int, width: int) -> str:
     <feTurbulence type="fractalNoise" baseFrequency=".41 .49" numOctaves="2" seed="67" result="grain"/>
     <feDisplacementMap in="SourceGraphic" in2="grain" scale="{width * .017:g}" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
-  <linearGradient id="portrait-offset-fade">
+  <linearGradient id="portrait-offset-fade" x2="0" y2="1">
     <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-    <stop offset=".18" stop-color="#fff" stop-opacity=".72"/>
-    <stop offset=".47" stop-color="#fff" stop-opacity=".92"/>
-    <stop offset=".66" stop-color="#fff" stop-opacity=".28"/>
+    <stop offset=".45" stop-color="#fff" stop-opacity=".30"/>
+    <stop offset=".74" stop-color="#fff" stop-opacity=".74"/>
+    <stop offset=".90" stop-color="#fff" stop-opacity=".92"/>
     <stop offset="1" stop-color="#fff" stop-opacity="0"/>
   </linearGradient>
-  <linearGradient id="portrait-scan-light">
-    <stop offset="0" stop-color="#f5d8ff" stop-opacity="0"/>
-    <stop offset=".43" stop-color="#ead6ff" stop-opacity=".12"/>
-    <stop offset=".50" stop-color="#fff6e8" stop-opacity=".52"/>
-    <stop offset=".57" stop-color="#ffe6cb" stop-opacity=".13"/>
-    <stop offset="1" stop-color="#ffe6cb" stop-opacity="0"/>
+  <linearGradient id="portrait-scan-light" x2="0" y2="1">
+    <stop offset="0" stop-color="#74efcf" stop-opacity="0"/>
+    <stop offset=".40" stop-color="#74efcf" stop-opacity=".10"/>
+    <stop offset=".75" stop-color="#a1f8df" stop-opacity=".22"/>
+    <stop offset=".92" stop-color="#d1fff1" stop-opacity=".35"/>
+    <stop offset="1" stop-color="#d1fff1" stop-opacity="0"/>
   </linearGradient>
   <mask id="portrait-offset-band" maskUnits="userSpaceOnUse" x="{x}" y="{y}" width="{width}" height="{height:g}">
     <g {scan}>{band_rect} fill="url(#portrait-offset-fade)"/></g>
