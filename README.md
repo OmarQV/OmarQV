@@ -58,6 +58,14 @@ agent-commerce/   onchain-evidence/   stellar-payments/   secure-by-design/
 
 [**2026–2025 event history**](./docs/EVENTS.md) · [**Interactive credential archive**](https://omidev.vercel.app/#events)
 
+### Dev3pack Build Station · La Paz
+
+I led the La Paz Build Station with Crypto Coders, hosting two in-person days of building on Solana on November 27–28, 2026.
+
+<p align="center"><a href="./docs/events/2026-dev3pack-la-paz.md"><img src="./assets/dev3pack-la-paz-front.svg" width="248" alt="Omar Quispe Vargas, Build Station lead with Crypto Coders, La Paz, November 27–28, 2026" /></a></p>
+
+[Event record and both sides](./docs/events/2026-dev3pack-la-paz.md) · [Flip the badge in OMIDEV](https://omidev.vercel.app/#event-dev3pack-la-paz)
+
 <details>
 <summary>NASA Space Apps Cochabamba · jury badge</summary>
 <p align="center"><a href="./docs/events/2026-space-apps-cochabamba.md"><img src="./assets/space-apps-cochabamba-jury.svg" width="220" alt="Portfolio recreation of Omar’s NASA Space Apps jury badge, Cochabamba 2026" /></a></p>
