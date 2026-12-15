@@ -14,3 +14,5 @@ An initial Instaward typically provides USD 1,000–5,000 in XLM for a defined s
 </p>
 
 Portfolio credential featuring the TilcAI team’s artwork and the [Stellar network logo](https://stellar.org/brand-resources).
+
+[Flip the credential in the OMIDEV event archive](https://omidev.vercel.app/#event-tilcai-instaward).

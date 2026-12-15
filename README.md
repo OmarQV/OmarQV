@@ -65,7 +65,7 @@ TilcAI was selected for its first Instaward on December 14, 2026. We’re buildi
 
 <p align="center"><a href="./docs/events/2026-tilcai-instaward.md"><img src="./assets/tilcai-instaward-front.svg" width="248" alt="Omar Quispe Vargas and the TilcAI team’s first Stellar Community Fund Instaward, December 2026" /></a></p>
 
-[Award details and both sides](./docs/events/2026-tilcai-instaward.md)
+[Award details and both sides](./docs/events/2026-tilcai-instaward.md) · [Flip the credential in OMIDEV](https://omidev.vercel.app/#event-tilcai-instaward)
 
 ### Dev3pack Build Station · La Paz
 
