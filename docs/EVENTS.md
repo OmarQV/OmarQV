@@ -1,11 +1,12 @@
 # Events and hackathons
 
-A personal archive in reverse chronological order. Dates refer to the start of an event or the specific day of an assigned role.
+A personal archive in reverse chronological order. Dates refer to event starts, assigned roles or award notifications.
 
 ## 2026
 
 | Date | Event | Role |
 | --- | --- | --- |
+| Dec 14 | [TilcAI · Stellar Community Fund Instaward](events/2026-tilcai-instaward.md) | First Instaward · TilcAI team |
 | Nov 27–28 | [Dev3pack Build Station · La Paz](events/2026-dev3pack-la-paz.md) | Build Station lead · Crypto Coders |
 | Nov 15 | [NASA Space Apps Challenge · Cochabamba](events/2026-space-apps-cochabamba.md) | Jury member |
 | Oct 29 | [Agentes IA + Blockchain](events/2026-agentes-ia-blockchain.md) | Co-organizer and host |
