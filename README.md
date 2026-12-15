@@ -59,6 +59,14 @@ agent-commerce/   onchain-evidence/   stellar-payments/   secure-by-design/
 
 [**2026–2025 event history**](./docs/EVENTS.md) · [**Interactive credential archive**](https://omidev.vercel.app/#events)
 
+### TilcAI · first Stellar Community Fund Instaward
+
+TilcAI was selected for its first Instaward on December 14, 2026. We’re building commerce for AI agents, people and businesses on Stellar.
+
+<p align="center"><a href="./docs/events/2026-tilcai-instaward.md"><img src="./assets/tilcai-instaward-front.svg" width="248" alt="Omar Quispe Vargas and the TilcAI team’s first Stellar Community Fund Instaward, December 2026" /></a></p>
+
+[Award details and both sides](./docs/events/2026-tilcai-instaward.md)
+
 ### Dev3pack Build Station · La Paz
 
 I led the La Paz Build Station with Crypto Coders, hosting two in-person days of building on Solana on November 27–28, 2026.
