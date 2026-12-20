@@ -36,6 +36,7 @@ agent-commerce/   onchain-evidence/   stellar-payments/   secure-by-design/
 
 | Year | Recognition |
 | :--- | :--- |
+| **2026** | **Co-organizer**, [Del prompt al bloque](./docs/events/2026-del-prompt-al-bloque.md), December 17 at UMSA, La Paz. |
 | **2026** | **First Stellar Community Fund Instaward** for the [TilcAI team](./docs/events/2026-tilcai-instaward.md). Selection confirmed on December 14. |
 | **2026** | **Jury member**, [NASA Space Apps Challenge · Cochabamba](./docs/events/2026-space-apps-cochabamba.md). Evaluated projects on Sunday, November 15, at FEXCO. |
 | **2026** | 🥉 **3rd place, Innovation category**, Rally Latinoamericano de Innovación — **UMSA venue, Bolivia**, with team **a52**. |
@@ -140,7 +141,7 @@ I led the La Paz Build Station with Crypto Coders, hosting two in-person days of
 - 🎓 **Informatics, Information Security track** at Universidad Mayor de San Andrés (UMSA). Now in 8th semester: risk management, information-asset management and systems auditing.
 - 📚 Also trained in **public accounting**, which gives me a useful lens for controls, traceability and auditability.
 - 👨‍🏫 Former teaching assistant in **Web Programming II** at UMSA.
-- 🤝 **Crypto Coders core member** and co-organizer of [Agentes IA + Blockchain](./docs/events/2026-agentes-ia-blockchain.md), a four-talk gathering at UMSA with BAF and Stellar support.
+- 🤝 **Crypto Coders core member** and co-organizer of [Agentes IA + Blockchain](./docs/events/2026-agentes-ia-blockchain.md), a four-talk gathering at UMSA with BAF and Stellar support, and [Del prompt al bloque](./docs/events/2026-del-prompt-al-bloque.md), the December 17 gathering on AI agents and Stellar.
 - 🧑‍🤝‍🧑 Active in Bolivia’s developer and Web3 communities through workshops and hackathons.
 
 <p align="center"><img src="./assets/divider.svg" width="100%" alt="" /></p>
