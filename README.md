@@ -59,6 +59,14 @@ agent-commerce/   onchain-evidence/   stellar-payments/   secure-by-design/
 
 [**2026–2025 event history**](./docs/EVENTS.md) · [**Interactive credential archive**](https://omidev.vercel.app/#events)
 
+### Del prompt al bloque · De la idea al impacto
+
+I co-organized this December 17, 2026 gathering at UMSA, La Paz, with Crypto Coders, BAF, Stellar and TilcAI. The programme connected AI agents, blockchain and programmable payments.
+
+<p align="center"><a href="./docs/events/2026-del-prompt-al-bloque.md"><img src="./assets/del-prompt-al-bloque-front.svg" width="248" alt="Omar Quispe Vargas, co-organizer of Del prompt al bloque, UMSA La Paz, December 17, 2026" /></a></p>
+
+[Event record and both sides](./docs/events/2026-del-prompt-al-bloque.md) · [Flip the credential in OMIDEV](https://omidev.vercel.app/#event-del-prompt-al-bloque)
+
 ### TilcAI · first Stellar Community Fund Instaward
 
 TilcAI was selected for its first Instaward on December 14, 2026. We’re building commerce for AI agents, people and businesses on Stellar.
