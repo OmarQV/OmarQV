@@ -6,6 +6,7 @@ A personal archive in reverse chronological order. Dates refer to event starts, 
 
 | Date | Event | Role |
 | --- | --- | --- |
+| Dec 17 | [Del prompt al bloque](events/2026-del-prompt-al-bloque.md) | Co-organizer · Crypto Coders, BAF, Stellar and TilcAI |
 | Dec 14 | [TilcAI · Stellar Community Fund Instaward](events/2026-tilcai-instaward.md) | First Instaward · TilcAI team |
 | Nov 27–28 | [Dev3pack Build Station · La Paz](events/2026-dev3pack-la-paz.md) | Build Station lead · Crypto Coders |
 | Nov 15 | [NASA Space Apps Challenge · Cochabamba](events/2026-space-apps-cochabamba.md) | Jury member |
